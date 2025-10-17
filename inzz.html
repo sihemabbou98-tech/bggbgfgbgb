@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>أصوات الحيوانات</title>
+<style>
+body { font-family: Arial, sans-serif; text-align: center; background-color: #f0f0f0; }
+h1 { margin-top: 20px; margin-bottom: 30px; }
+.animal-button { display: inline-block; margin: 20px; cursor: pointer; }
+.animal-button img { width: 150px; height: 150px; border-radius: 10px; transition: transform 0.2s; }
+.animal-button img:hover { transform: scale(1.1); }
+.animal-button p { margin-top: 10px; font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>اضغط على أي حيوان لسماع صوته</h1>
+
+<div class="animal-button" onclick="playSound('chat')">
+  <img src="chat.jpg" alt="قط">
+  <p>قط</p>
+</div>
+
+<div class="animal-button" onclick="playSound('chien')">
+  <img src="chien.jpg" alt="كلب">
+  <p>كلب</p>
+</div>
+
+<div class="animal-button" onclick="playSound('elephant')">
+  <img src="elephant.jpg" alt="فيل">
+  <p>فيل</p>
+</div>
+
+<div class="animal-button" onclick="playSound('vache')">
+  <img src="vache.jpg" alt="بقرة">
+  <p>بقرة</p>
+</div>
+
+<audio id="audioPlayer"></audio>
+
+<script>
+function playSound(animal) {
+  const audio = document.getElementById('audioPlayer');
+  audio.src = animal + '.mp3'; // يبحث عن chat.mp3, chien.mp3, ...
+  audio.play();
+}
+</script>
+
+</body>
+</html>
